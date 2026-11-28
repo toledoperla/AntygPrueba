@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KŌBŌ — Estudio de Uñas y Belleza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand" aria-label="KŌBŌ Inicio">
+        <span class="brand-mark">KŌBŌ</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Categorías de uñas y belleza">
+        <button class="nav-link active" data-category="all">Todos</button>
+        <button class="nav-link" data-category="esmaltes">Esmaltes</button>
+        <button class="nav-link" data-category="nail-art">Nail Art</button>
+        <button class="nav-link" data-category="cuidado">Cuidado</button>
+        <button class="nav-link" data-category="belleza">Belleza</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="loginBtn" aria-label="Iniciar sesión" title="Iniciar sesión">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="action-label">Cuenta</span>
+        </button>
+
+        <button class="icon-btn cart-btn" id="cartBtn" aria-label="Carrito de compras" title="Carrito de compras">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="action-label">Carrito</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="catalog-header">
+      <div class="catalog-intro">
+        <h1 class="catalog-title">Catálogo de uñas y belleza</h1>
+        <p class="catalog-subtitle">Esmaltes en gel, cuidado de manos y esenciales suaves para tu ritual diario.</p>
+      </div>
+      <span class="product-counter" id="productCounter">Cargando productos...</span>
+    </section>
+
+    <section class="product-grid" id="productGrid" aria-live="polite">
+      <!-- Aquí se renderizan los skeletons y luego los productos -->
+    </section>
+
+    <div id="scrollSentinel" class="scroll-sentinel" aria-hidden="true"></div>
+    <p id="endMessage" class="end-message" hidden>Has visto todos los productos del estudio.</p>
+  </main>
+
+  <!-- Drawer del Carrito -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Carrito de compras" hidden>
+    <div class="drawer-header">
+      <h2>Tu carrito</h2>
+      <button class="close-btn" id="closeCartBtn" aria-label="Cerrar carrito">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItems">
+      <p class="empty-cart">Tu carrito está vacío.</p>
+    </div>
+    <div class="drawer-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button class="primary-btn" id="checkoutBtn">Finalizar compra</button>
+    </div>
+  </aside>
+
+  <!-- Modal de Inicio de Sesión -->
+  <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
+    <div class="modal-header">
+      <h2 id="loginTitle">Iniciar sesión</h2>
+      <button class="close-btn" id="closeLoginBtn" aria-label="Cerrar modal">&times;</button>
+    </div>
+    <form class="modal-body" id="loginForm">
+      <label class="field">
+        <span>Correo electrónico</span>
+        <input type="email" required placeholder="tu@correo.com" />
+      </label>
+      <label class="field">
+        <span>Contraseña</span>
+        <input type="password" required placeholder="••••••••" />
+      </label>
+      <button type="submit" class="primary-btn">Entrar</button>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

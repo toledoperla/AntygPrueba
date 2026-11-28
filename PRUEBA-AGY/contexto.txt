@@ -1,0 +1,10 @@
+genra un proyecto vanilla que tenga una estructura similar a una tienda en linea, 
+con un header con iconoc de inicio de sesion, 
+carrito de compras, y menu de navegacion. 
+en el cuerpo carga al menos 10 productos visibles, 
+con imagen, nombre, precio y descirpcion.
+y que eventualmente al hacer scroll aparezcan mas 
+con animacion de entrada de un fade-in.
+en el cuerpo deben de parecer los prductos incluso aunque no se hayan cargado 
+(simularemos un skeleton loader de cada producto mientras esperamos la "respuesta"
+de los productos).
